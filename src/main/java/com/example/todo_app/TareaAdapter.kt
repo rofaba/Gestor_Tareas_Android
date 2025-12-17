@@ -25,14 +25,14 @@ class TareaAdapter(private val tareas: List<Tarea>) : RecyclerView.Adapter<Tarea
 
     class TareaViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val nombre: TextView = itemView.findViewById(R.id.tv_nombre_tarea)
-        private val descripcion: TextView = itemView.findViewById(R.id.tv_descripcion_tarea)
+        //private val descripcion: TextView = itemView.findViewById(R.id.tv_descripcion_tarea)
         private val fecha: TextView = itemView.findViewById(R.id.tv_fecha)
         private val prioridad: TextView = itemView.findViewById(R.id.tv_prioridad)
         private val completada: CheckBox = itemView.findViewById(R.id.cb_completada)
 
         fun bind(tarea: Tarea) {
             nombre.text = tarea.nombre
-            descripcion.text = tarea.descripcion
+            //descripcion.text = tarea.descripcion
             fecha.text = tarea.fecha
             prioridad.text = tarea.prioridad.toString()
             completada.isChecked = tarea.completada
