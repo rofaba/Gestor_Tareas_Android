@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.todo_app.R
@@ -27,25 +28,20 @@ class TareasAdapter(private var tareas: List<Tarea>) :
 
     class TareaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val nombreTarea: TextView = view.findViewById(R.id.tv_nombre_tarea)
-        //private val descripcionTarea: TextView = view.findViewById(R.id.tv_descripcion_tarea)
         private val fecha: TextView = view.findViewById(R.id.tv_fecha)
-        private val prioridad: TextView = view.findViewById(R.id.tv_prioridad)
         private val completada: CheckBox = view.findViewById(R.id.cb_completada)
+        private val btnEdit: ImageButton = view.findViewById(R.id.btn_edit)
+        private val btnDelete: ImageButton = view.findViewById(R.id.btn_delete)
 
         fun bind(tarea: Tarea) {
             nombreTarea.text = tarea.nombre
-            //descripcionTarea.text = tarea.descripcion
             fecha.text = tarea.fecha
-            prioridad.text = tarea.prioridad.toString()
             completada.isChecked = tarea.completada
         }
     }
 
-    // Actualizar tarea
     fun actualizarTareas(nuevasTareas: List<Tarea>) {
         this.tareas = nuevasTareas
         notifyDataSetChanged()
     }
-
-
 }

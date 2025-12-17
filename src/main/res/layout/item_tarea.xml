@@ -11,72 +11,62 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <TextView
             android:id="@+id/tv_nombre_tarea"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textSize="20sp"
-            android:textStyle="bold"
+            android:textStyle="bold|italic"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Tarea uno" />
 
         <TextView
-            android:id="@+id/label_fecha"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Fecha"
-            android:textSize="12sp"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:layout_editor_absoluteY="83dp" />
-
-        <TextView
             android:id="@+id/tv_fecha"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_width="93dp"
+            android:layout_height="26dp"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
             android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/label_fecha"
+            app:layout_constraintTop_toBottomOf="@+id/tv_nombre_tarea"
             tools:text="15/12/2025" />
 
-        <TextView
-            android:id="@+id/label_prioridad"
+        <ImageButton
+            android:id="@+id/btn_delete"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Prioridad"
-            android:textSize="12sp"
-            app:layout_constraintBaseline_toBaselineOf="@id/label_fecha"
-            app:layout_constraintStart_toStartOf="@id/guideline" />
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Eliminar Tarea"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_fecha"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tv_fecha"
+            app:srcCompat="@android:drawable/ic_menu_delete" />
 
-        <TextView
-            android:id="@+id/tv_prioridad"
+        <ImageButton
+            android:id="@+id/btn_edit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
-            app:layout_constraintBaseline_toBaselineOf="@id/tv_fecha"
-            app:layout_constraintStart_toStartOf="@id/guideline"
-            tools:text="3" />
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Editar Tarea"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_delete"
+            app:layout_constraintEnd_toStartOf="@+id/btn_delete"
+            app:layout_constraintTop_toTopOf="@+id/btn_delete"
+            app:srcCompat="@android:drawable/ic_menu_edit" />
 
         <CheckBox
             android:id="@+id/cb_completada"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
             android:text="Completada"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_fecha"
-            app:layout_constraintBottom_toBottomOf="parent"/>
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_begin="160dp" />
+            app:layout_constraintBottom_toBottomOf="@+id/btn_edit"
+            app:layout_constraintEnd_toStartOf="@+id/btn_edit"
+            app:layout_constraintTop_toTopOf="@+id/btn_edit" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
